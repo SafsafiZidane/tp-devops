@@ -1,0 +1,17 @@
+filebeat.modules:
+  - module: apache
+    access:
+      enabled: true
+      var.paths: ["/usr/local/apache2/logs/access_log*"]
+    error:
+      enabled: true
+      var.paths: ["/usr/local/apache2/logs/error_log*"]
+
+setup.kibana:
+  host: kibana:5601
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+
+processors:
+  - add_host_metadata: ~

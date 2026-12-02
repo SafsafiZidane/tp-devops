@@ -1,0 +1,8 @@
+replicaCount: 3
+image:
+  tag: "1.25"
+service:
+  type: ClusterIP
+ingress:
+  enabled: true
+  hostname: nginx.local
